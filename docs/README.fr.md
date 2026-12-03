@@ -2,7 +2,7 @@
 
 **Version V0.9.9 · FEEL UPDATE**
 
-🇬🇧 [Read in English](README.md)
+🇬🇧 [Read in English](../README.md)
 
 <h2 align="center">▶️ <a href="https://pechadophin.vercel.app/">JOUER MAINTENANT : pechadophin.vercel.app</a></h2>
 
@@ -46,7 +46,7 @@ Manette : stick gauche ou croix pour bouger, A pour sauter, X / RT / RB pour tir
 - Modes de jeu : Classique, Anarchie (boss sans fin, zone tirée au hasard après chaque boss d'arène, ciel qui change à chaque requin) et Multijoueur
 - Musique propre à chaque monde et à chaque boss, support manette, vibration sur téléphone, réglages (volume, tremblements, tir auto)
 - Jeu en français ou en anglais (bouton drapeau)
-- Connexion avec un compte Google et sauvegarde cloud automatique dans ton Google Drive (voir [privacy.html](privacy.html))
+- Connexion avec un compte Google et sauvegarde cloud automatique dans ton Google Drive (voir [privacy.html](../privacy.html))
 - Collab avec le jeu RNG∞ : skin RNG∞ à débloquer avec le même compte Google
 - Des marchands en pleine partie pour améliorer l'arme équipée
 - Un système de caisses : 36 skins à débloquer par fragments dans la Caisse Héros et la Caisse Vilain (roulette animée, ouvertures x2 et x4), dont l'épouvantail Épouvofodille

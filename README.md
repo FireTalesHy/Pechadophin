@@ -2,7 +2,7 @@
 
 **Version V0.9.9 · FEEL UPDATE**
 
-🇫🇷 [Lire en français](README.fr.md)
+🇫🇷 [Lire en français](docs/README.fr.md)
 
 <h2 align="center">▶️ <a href="https://pechadophin.vercel.app/">PLAY NOW: pechadophin.vercel.app</a></h2>
 
@@ -57,7 +57,7 @@ Gamepad: left stick or d-pad to move, A to jump, X / RT / RB to fire, right stic
 
 ## 📝 History
 
-See [CHANGELOG.md](CHANGELOG.md).
+See [CHANGELOG.md](docs/CHANGELOG.md).
 
 ## 👥 Credits
 
