@@ -924,6 +924,69 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
   #mode .mode-card{padding:12px 12px 12px 40px;font-size:10px}
 }
 @media (prefers-reduced-motion:reduce){.x4-x,#set-sound::after,#set-sound::before{transition:none}}
+/* ================= Refonte v5 « pêcheur » : bois, cordes et parchemin =================
+   toutes les fenêtres : cadre en bois, panneau suspendu par deux cordes, fond parchemin, barre de titre en planche clouée,
+   bouée pour fermer (le bouton RETOUR du bas disparaît quand la bouée existe) ; accueil : gros panneau JOUER et rangée de boutons nommés */
+:root{--x4-pt:#fdf3d8;--x4-pb:#f0dcaf;--x4-rim:rgba(255,250,235,.7);--x4-card:#fffaf0;--x4-card2:#f6e7c4;--x4-line:rgba(74,42,18,.22);--x4-shadow:rgba(74,42,18,.22);--x4-well:rgba(74,42,18,.09);--x4-muted:#7a5634;--x4-ink:#3a2410;--wdk:#3d220d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--x4-pt:#fdf3d8;--x4-pb:#f0dcaf;--x4-rim:rgba(255,250,235,.7);--x4-card:#fffaf0;--x4-card2:#f6e7c4;--x4-line:rgba(74,42,18,.22);--x4-shadow:rgba(74,42,18,.22);--x4-well:rgba(74,42,18,.09);--x4-muted:#7a5634;--x4-ink:#3a2410}}
+:root[data-theme="dark"]{--x4-pt:#fdf3d8;--x4-pb:#f0dcaf;--x4-rim:rgba(255,250,235,.7);--x4-card:#fffaf0;--x4-card2:#f6e7c4;--x4-line:rgba(74,42,18,.22);--x4-shadow:rgba(74,42,18,.22);--x4-well:rgba(74,42,18,.09);--x4-muted:#7a5634;--x4-ink:#3a2410}
+:is(#shop,#mis,#crate,#weap,#stats,#lb,#mode,#acc,#set,#rst,#dev,#spd) .shop-panel{
+  border:4px solid var(--wdk);border-radius:16px;
+  background:radial-gradient(120% 70% at 50% 0,rgba(255,255,255,.5),transparent 60%),linear-gradient(180deg,var(--x4-pt),var(--x4-pb));
+  box-shadow:inset 0 0 0 3px rgba(255,250,235,.55),inset 0 0 44px rgba(143,85,39,.2),0 0 0 6px #a9672f,0 0 0 9px var(--wdk),0 12px 0 6px #24140a,0 30px 60px rgba(0,0,0,.55)}
+:is(#shop,#mis,#crate,#weap,#stats,#lb,#mode,#acc,#set,#rst,#dev,#spd) .shop-panel::before{display:block;content:"";position:absolute;left:0;right:0;top:-38px;height:34px;width:auto;margin:0;border-radius:0;pointer-events:none;
+  background-color:transparent;background-image:linear-gradient(45deg,#a8773e 25%,#e3c08a 25% 50%,#a8773e 50% 75%,#e3c08a 75%),linear-gradient(45deg,#a8773e 25%,#e3c08a 25% 50%,#a8773e 50% 75%,#e3c08a 75%);background-size:7px 7px,7px 7px;background-repeat:repeat-y;background-position:24% 0,76% 0}
+:is(#shop,#mis,#crate,#weap,#stats,#lb,#mode,#acc,#set,#rst,#dev,#spd) .shop-head{
+  padding-left:24px;border-bottom:4px solid var(--wdk);border-radius:12px 12px 0 0;
+  background:radial-gradient(circle at 11px 50%,#f3e2bd 0 2.5px,#4a2a12 3px 4px,transparent 4.5px),repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 3px,transparent 3px 11px,rgba(0,0,0,.05) 11px 13px,transparent 13px 23px),linear-gradient(180deg,#d79a58,#a9672f 55%,#8a4f22);
+  box-shadow:inset 0 2px 0 rgba(255,235,200,.45),inset 0 -3px 0 rgba(0,0,0,.22)}
+:is(#shop,#mis,#crate,#weap,#stats,#lb,#mode,#acc,#set,#rst,#dev,#spd) .shop-head h2{color:#fff4d6;-webkit-text-stroke:3px var(--wdk);text-shadow:0 3px 0 var(--wdk)}
+.shop-head .bal{background:rgba(61,34,13,.55);border-color:rgba(61,34,13,.7)}
+/* bouée de sauvetage pour fermer */
+.x4-x{width:40px;height:40px;border-radius:50%;border:3px solid var(--wdk);
+  background:radial-gradient(circle closest-side,#fdf3d8 0 50%,var(--wdk) 52% 58%,transparent 60%),conic-gradient(#e23b3b 0 25%,#fff 0 50%,#e23b3b 0 75%,#fff 0);
+  box-shadow:0 3px 0 var(--wdk)}
+.x4-x::before,.x4-x::after{width:12px;height:3px;margin:-1.5px 0 0 -6px;background:var(--wdk);box-shadow:none}
+.x4-x:active{box-shadow:0 1px 0 var(--wdk)}
+.shop-panel:has(> .shop-head > .x4-x) > .go[id$="-close"]{display:none !important}
+/* menu ÉQUIPEMENT : onglets ARMES / BOUTIQUE / CAISSES en haut des trois fenêtres */
+.eq5-tabs{display:none;gap:6px;background:var(--x4-well);border:2px solid var(--x4-line);border-radius:14px;padding:4px}
+body.eq5 .eq5-tabs{display:flex}
+#shop.merchant .eq5-tabs{display:none !important}
+.eq5-tab{flex:1;min-width:0;cursor:pointer;font:400 10px/1 var(--pf);padding:12px 6px;border:0;border-radius:10px;background:transparent;color:var(--x4-muted)}
+.eq5-tab:hover{color:var(--x4-ink);background:var(--x4-well)}
+.eq5-tab[aria-selected="true"]{background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 3px,transparent 3px 11px,rgba(0,0,0,.05) 11px 13px,transparent 13px 23px),linear-gradient(180deg,#d79a58,#a9672f 55%,#8a4f22);color:#fff4d6;-webkit-text-stroke:2px var(--wdk);paint-order:stroke fill;box-shadow:0 2px 0 var(--wdk),inset 0 1px 0 rgba(255,235,200,.45)}
+/* choix du mode : une phrase sous chaque mode */
+#mode .mode-card .md5{display:block;margin-top:7px;font:400 7px/1.6 var(--pf);opacity:.92}
+/* textes un peu plus gros sur grand écran */
+@media (min-width:521px) and (min-height:561px){:is(#shop,#mis,#crate,#weap,#stats,#lb,#mode,#acc,#set,#rst,#dev,#spd) .shop-note{font-size:9px}.eq5-tab{font-size:11px}#mode .mode-card .md5{font-size:8px}}
+@media (max-height:560px),(max-width:520px){.x4-x{width:34px;height:34px}.x4-x::before,.x4-x::after{width:10px;margin-left:-5px}:is(#shop,#mis,#crate,#weap,#stats,#lb,#mode,#acc,#set,#rst,#dev,#spd) .shop-head{padding-left:20px}.eq5-tab{padding:9px 4px;font-size:8px}}
+/* pause et fin de partie : mêmes planches de bois que l'accueil */
+#overlay #ov-label{border:calc(var(--p)*1.2) solid var(--wdk);border-radius:calc(var(--p)*4);color:#fff4d6;background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 3px,transparent 3px 11px,rgba(0,0,0,.05) 11px 13px,transparent 13px 23px),linear-gradient(180deg,#d79a58,#a9672f 55%,#8a4f22);box-shadow:0 calc(var(--p)*1.6) 0 #24140a,inset 0 calc(var(--p)*.6) 0 rgba(255,235,200,.45)}
+#overlay .ov-big,#overlay .ov-chip{background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 3px,transparent 3px 11px,rgba(0,0,0,.05) 11px 13px,transparent 13px 23px),linear-gradient(180deg,#d79a58,#a9672f 55%,#8a4f22) !important;border-color:var(--wdk) !important;color:#fff4d6;box-shadow:0 calc(var(--p)*1.6) 0 #24140a,inset 0 calc(var(--p)*.6) 0 rgba(255,235,200,.45) !important}
+/* accueil : gros panneau JOUER */
+#overlay[data-mode="title"] #ov-label{font-size:max(11px,calc(var(--p)*10));padding:calc(var(--p)*4.5) calc(var(--p)*16);border-radius:calc(var(--p)*4);
+  border:calc(var(--p)*1.4) solid var(--wdk);color:#fff4d6;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 3px,transparent 3px 11px,rgba(0,0,0,.05) 11px 13px,transparent 13px 23px),linear-gradient(180deg,#eab067,#b06c30 55%,#8a4f22);
+  box-shadow:0 calc(var(--p)*2) 0 #24140a,inset 0 calc(var(--p)*.8) 0 rgba(255,235,200,.5),0 0 calc(var(--p)*12) rgba(255,200,90,.5)}
+#overlay[data-mode="title"] #ov-btn:hover #ov-label{filter:brightness(1.08);border-color:var(--wdk)}
+/* accueil : rangée de boutons nommés à la place des boutons d'origine */
+#overlay #credits{display:none !important}   /* les crédits sont dans les réglages */
+#overlay[data-mode="title"] .ov-bot>.ov-left,#overlay[data-mode="title"] #mis-btn{display:none !important}
+#nav5{display:none;width:100%;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--p)*4);pointer-events:auto}
+#nav5.rb{grid-template-columns:repeat(5,minmax(0,1fr))}
+#overlay[data-mode="title"] #nav5{display:grid}
+.n5{position:relative;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--p)*2.2);min-width:0;
+  padding:calc(var(--p)*5) calc(var(--p)*2) calc(var(--p)*4);min-height:calc(var(--p)*27);border:calc(var(--p)*1.2) solid var(--wdk);border-radius:calc(var(--p)*4);
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 3px,transparent 3px 11px,rgba(0,0,0,.05) 11px 13px,transparent 13px 23px),linear-gradient(180deg,#d79a58,#a9672f 55%,#8a4f22);box-shadow:0 calc(var(--p)*1.6) 0 #24140a,inset 0 calc(var(--p)*.6) 0 rgba(255,235,200,.45);color:#fff4d6;font-family:var(--pf)}
+.n5[hidden]{display:none}
+.n5::before{content:"";position:absolute;left:14%;right:14%;top:calc(var(--p)*1.6);height:calc(var(--p)*1.4);border-radius:calc(var(--p)*1);background:var(--c);box-shadow:0 0 0 1px var(--wdk)}
+.n5 b{font:400 max(8px,calc(var(--p)*6))/1 var(--pf);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;-webkit-text-stroke:calc(var(--p)*1) var(--wdk);paint-order:stroke fill;text-shadow:0 calc(var(--p)*.8) 0 var(--wdk)}
+.n5 i{font:400 max(5px,calc(var(--p)*3.2))/1.35 var(--pf);font-style:normal;opacity:.92;text-shadow:0 1px 0 rgba(0,0,0,.55);text-align:center}
+.n5:hover{filter:brightness(1.08)}
+.n5:active{transform:translateY(calc(var(--p)*1.2));box-shadow:0 calc(var(--p)*.4) 0 #24140a}
+.n5:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.n5 .rdot{position:absolute;top:-5px;right:-5px}
+@media (max-height:560px),(max-width:520px){.n5 i{display:none}.n5{min-height:calc(var(--p)*20);padding-top:calc(var(--p)*4)}}
 </style>
 </head>
 <body>
@@ -947,7 +1010,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
         <p id="ov-text">Les dauphins ont pris le pouvoir et ton pantalon a disparu. Récupère-le, pêche tout ce qui bouge, et vise le trône.</p>
       </div>
       <div class="ov-center">
-        <button id="ov-btn" type="button"><canvas id="ov-char" width="16" height="16" aria-hidden="true"></canvas><span id="ov-label">APPUIE POUR JOUER</span></button>
+        <button id="ov-btn" type="button"><canvas id="ov-char" width="16" height="16" aria-hidden="true"></canvas><span id="ov-label">JOUER</span></button>
         <div id="ov-stats" hidden>
           <div id="st-score"></div><div id="st-best"></div><div id="st-kills"></div><div id="st-gain"></div><div id="st-run"></div><div id="st-gold"></div><div id="st-souls"></div><div id="st-rec"></div><div id="st-lb"></div>
         </div>
@@ -960,6 +1023,13 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
           <button class="go alt" id="ov-restart" type="button" hidden>RECOMMENCER</button>
           <button class="go alt" id="ov-menu" type="button">MENU PRINCIPAL</button>
           <p class="credits" id="credits">dev : L'taleshy et cocobat<br>visuels : Sacha<br>testeurs : moustik, ofodile, wyzan, nad l'arnaque et bergoute</p>
+          <div id="nav5">
+            <button class="n5" type="button" data-t="skins-btn" style="--c:#b068ff"><b>MODE</b><i>Classique ou Anarchie</i></button>
+            <button class="n5" type="button" data-t="mp-btn" style="--c:#2fd06a"><b>EN LIGNE</b><i>Défie tes amis</i></button>
+            <button class="n5" type="button" data-t="equip" style="--c:#ff9a4a"><b>ÉQUIPEMENT</b><i>Armes, skins, caisses</i></button>
+            <button class="n5" type="button" data-t="mis-btn" style="--c:#4a97ff"><b>MISSIONS</b><i>Des récompenses à prendre</i><span class="rdot" id="n5-dot" hidden></span></button>
+            <button class="n5" type="button" data-t="rb-btn" id="n5-rb" hidden style="--c:#ffd23f"><b>RENAISSANCE</b><i>↻</i></button>
+          </div>
         </div>
         <div class="ov-left"><div class="ov-mini" id="ov-mini"><button class="ov-sq wpb" id="weap-btn" type="button" aria-label="Armes" title="Armes"><canvas id="weap-ic" width="11" height="11" aria-hidden="true"></canvas></button><button class="ov-sq crb" id="crate-btn" type="button" aria-label="Caisses" title="Caisses"><canvas id="crate-ic" width="14" height="11" aria-hidden="true"></canvas></button><button class="ov-sq rbb" id="rb-btn" type="button" hidden aria-label="Renaissance" title="Renaissance">↻</button></div><button class="ov-big shopb" id="shop-btn" type="button">BOUTIQUE</button></div>
       </div>
@@ -1040,10 +1110,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
 <div id="mode" hidden role="dialog" aria-modal="true" aria-labelledby="mode-title">
   <div class="shop-panel dev-panel">
     <div class="shop-head"><h2 id="mode-title">CHOIX DU MODE</h2></div>
-    <button class="sbtn mode-card" id="mode-classic" type="button">CLASSIQUE</button>
-    <button class="sbtn mode-card" id="mode-ana" type="button">ANARCHIE</button>
+    <button class="sbtn mode-card" id="mode-classic" type="button">CLASSIQUE<span class="md5">L'histoire : 6 mondes jusqu'au Roi des dauphins</span></button>
+    <button class="sbtn mode-card" id="mode-ana" type="button">ANARCHIE<span class="md5">Des boss à l'infini : vise le TOP 10</span></button>
     <button class="sbtn mode-card" id="mode-speed" type="button" hidden>SPEEDRUN</button>   <!-- remplacé par le DUEL (le moteur du speedrun sert au duel) -->
-    <button class="sbtn mode-card" id="mode-duel" type="button">MULTIJOUEUR</button>
+    <button class="sbtn mode-card" id="mode-duel" type="button">MULTIJOUEUR<span class="md5">Duels et combats contre d'autres joueurs</span></button>
     <p class="shop-note" id="mode-note"></p>
     <button class="go" id="mode-close" type="button">RETOUR</button>
   </div>
@@ -1137,7 +1207,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
 const LANG_KEY='canne-dauphins-langue';
 let lang='fr';
 try{const sv=localStorage.getItem(LANG_KEY);lang=sv==='en'||sv==='fr'?sv:((navigator.language||'fr').toLowerCase().startsWith('fr')?'fr':'en');}catch(e){}
-const EN={
+const EN={'Classique ou Anarchie':'Classic or Anarchy','Défie tes amis':'Challenge your friends','ÉQUIPEMENT':'GEAR','Armes, skins, caisses':'Weapons, skins, crates','Des récompenses à prendre':'Rewards to grab','L\'histoire : 6 mondes jusqu\'au Roi des dauphins':'The story: 6 worlds up to the Dolphin King','Des boss à l\'infini : vise le TOP 10':'Endless bosses: aim for the TOP 10','Duels et combats contre d\'autres joueurs':'Duels and fights against other players',
 'FEEL UPDATE':'FEEL UPDATE',
 'MANETTE : stick gauche ou croix pour bouger, A pour sauter, X, RT ou RB pour tirer, stick droit pour viser, Start pour la pause.':'GAMEPAD: left stick or d-pad to move, A to jump, X, RT or RB to fire, right stick to aim, Start to pause.',
 'MUSIQUE : OUI':'MUSIC: ON','MUSIQUE : NON':'MUSIC: OFF',
@@ -8151,7 +8221,7 @@ function showTitle(){
   overlayVisible=true;ov.classList.add('show');
   ov.dataset.mode='title';drawOvChar();setShopBtn('title');
   ovTitle.textContent=OV_TITLE0;ovText.textContent=OV_TEXT0;ovText.hidden=false;ovStats.hidden=true;
-  ovLabel.textContent=speedWant?'SPEEDRUN : APPUIE POUR CHOISIR TON ARME':'APPUIE POUR JOUER';ovRestart.hidden=true;refreshCp();
+  ovLabel.textContent=speedWant?'SPEEDRUN : APPUIE POUR CHOISIR TON ARME':'JOUER';ovRestart.hidden=true;refreshCp();
   try{ovBtn.focus({preventScroll:true});}catch(e){}
 }
 function resetWorld(){
@@ -10686,6 +10756,25 @@ langBtn.addEventListener('click',()=>{
   applyLang();
   if(accOpen&&!gUser)gRenderAcc();
 });
+{   // refonte v5 : rangée de boutons de l'accueil et menu ÉQUIPEMENT (onglets ARMES / BOUTIQUE / CAISSES)
+  const nav=$('nav5');
+  for(const b of nav.querySelectorAll('.n5'))b.addEventListener('click',()=>{const t=b.dataset.t;if(t==='equip'){document.body.classList.add('eq5');$('weap-btn').click();}else $(t).click();});
+  const sync=()=>{$('n5-dot').hidden=$('mis-dot').hidden;const rb=$('rb-btn');$('n5-rb').hidden=rb.hidden;nav.classList.toggle('rb',!rb.hidden);};   // pastille des missions et bouton Renaissance recopiés
+  sync();const so=new MutationObserver(sync);so.observe($('mis-dot'),{attributes:true,attributeFilter:['hidden']});so.observe($('rb-btn'),{attributes:true,attributeFilter:['hidden']});
+  const EQ=[['weap','weap-btn','weap-close','ARMES'],['shop','shop-btn','shop-close','BOUTIQUE'],['crate','crate-btn','crate-close','CAISSES']];
+  let sw=false;
+  for(const [id,,cl] of EQ){
+    const head=$(id).querySelector('.shop-head'),bar=document.createElement('div');bar.className='eq5-tabs';bar.setAttribute('role','tablist');
+    for(const [id2,open,,lab] of EQ){
+      const t=document.createElement('button');t.type='button';t.className='eq5-tab';t.setAttribute('role','tab');t.setAttribute('aria-selected',String(id2===id));t.textContent=lab;
+      t.addEventListener('click',()=>{if(id2===id)return;sw=true;$(cl).click();document.body.classList.add('eq5');$(open).click();sw=false;});
+      bar.appendChild(t);
+    }
+    head.after(bar);
+  }
+  const eo=new MutationObserver(()=>{if(!sw&&EQ.every(e=>$(e[0]).hidden))document.body.classList.remove('eq5');});   // les onglets disparaissent quand on referme
+  for(const e of EQ)eo.observe($(e[0]),{attributes:true,attributeFilter:['hidden']});
+}
 applyLang();
 
 /* ---- Taille des joysticks (réglages) ---- */
